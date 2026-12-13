@@ -175,7 +175,7 @@ function renderScenesEditor(focusId = null) {
 
     const descInput = document.createElement('input');
     descInput.type = 'text';
-    descInput.placeholder = 'EXT. FORT KOCHI  - Arjun arrives';
+    descInput.placeholder = 'FORT KOCHI  - Giri arrives';
     descInput.value = scene.description;
     descInput.addEventListener('input', () => {
       scene.description = descInput.value;
