@@ -175,7 +175,7 @@ function renderScenesEditor(focusId = null) {
 
     const descInput = document.createElement('input');
     descInput.type = 'text';
-    descInput.placeholder = 'EXT. FORT KOCHI JETTY - Arjun arrives';
+    descInput.placeholder = 'EXT. FORT KOCHI  - Arjun arrives';
     descInput.value = scene.description;
     descInput.addEventListener('input', () => {
       scene.description = descInput.value;
@@ -235,7 +235,7 @@ function renderCastEditor(focusId = null) {
 
     const charInput = document.createElement('input');
     charInput.type = 'text';
-    charInput.placeholder = 'Arjun Menon';
+    charInput.placeholder = 'Giri';
     charInput.value = member.character;
     charInput.addEventListener('input', () => {
       member.character = charInput.value;
