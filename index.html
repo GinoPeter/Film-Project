@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Call Sheet — Tiny Shoot Day Planner</title>
+    <meta
+      name="description"
+      content="A tiny, no-sign-in call sheet app for film shoots. Enter shoot details, scenes, and cast, then share or print a time-ordered call sheet."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar no-print">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">CS</span>
+          <div>
+            <h1 class="brand-title">Call Sheet</h1>
+            <p class="brand-subtitle">Shoot day schedule</p>
+          </div>
+        </div>
+
+        <nav class="mode-switch" aria-label="View mode">
+          <button type="button" class="mode-btn" data-mode="edit" id="mode-edit-btn">
+            Edit
+          </button>
+          <button type="button" class="mode-btn" data-mode="sheet" id="mode-sheet-btn">
+            Sheet
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-secondary" id="share-btn">
+            Share link
+          </button>
+          <button type="button" class="btn btn-primary" id="print-btn">
+            Print
+          </button>
+        </div>
+      </header>
+
+      <div class="shared-banner no-print" id="shared-banner" hidden>
+        <div class="shared-banner-text">
+          <strong>Shared call sheet</strong>
+          <span>Viewing a read-only link. Changes won't overwrite your saved sheet unless you copy it.</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="copy-shared-btn">
+          Edit a copy
+        </button>
+      </div>
+
+      <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
+
+      <main class="main-content">
+        <!-- EDIT VIEW -->
+        <section id="edit-view" class="edit-view no-print" aria-label="Edit call sheet">
+          <div class="card">
+            <div class="card-header">
+              <h2>Shoot Day</h2>
+              <span class="save-indicator" id="save-indicator">Saved locally</span>
+            </div>
+
+            <div class="form-grid">
+              <label class="field field-wide">
+                <span class="field-label">Production / Shoot Title <span class="optional">(optional)</span></span>
+                <input
+                  type="text"
+                  id="input-title"
+                  placeholder="e.g. Pauly Jr. Productions — Kochi Schedule"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="field">
+                <span class="field-label">Date</span>
+                <input type="date" id="input-date" />
+              </label>
+
+              <label class="field">
+                <span class="field-label">General Call Time</span>
+                <input type="time" id="input-general-call" />
+              </label>
+
+              <label class="field field-wide">
+                <span class="field-label">Location</span>
+                <input
+                  type="text"
+                  id="input-location"
+                  placeholder="e.g. Kochi"
+                  autocomplete="off"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Scenes <span class="count-pill" id="scenes-count">0</span></h2>
+                <p class="card-hint"></p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="add-scene-btn">
+                + Add scene
+              </button>
+            </div>
+            <div id="scenes-editor-list" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Cast <span class="count-pill" id="cast-count">0</span></h2>
+                <p class="card-hint">Actor name, character, and personal call time.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="add-cast-btn">
+                + Add cast
+              </button>
+            </div>
+            <div id="cast-editor-list" class="item-list"></div>
+          </div>
+
+          <div class="edit-footer">
+            <div class="edit-footer-left">
+              <button type="button" class="btn btn-ghost btn-sm" id="load-sample-btn">
+                
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm btn-danger-text" id="clear-sheet-btn">
+                Clear all
+              </button>
+            </div>
+            <button type="button" class="btn btn-primary" id="preview-sheet-btn">
+              View Call Sheet →
+            </button>
+          </div>
+        </section>
+
+        <!-- CALL SHEET VIEW -->
+        <section id="sheet-view" class="sheet-view" aria-label="Call sheet" hidden>
+          <article class="call-sheet-paper">
+            <header class="sheet-masthead">
+              <div class="masthead-main">
+                <p class="masthead-eyebrow">CALL SHEET</p>
+                <h2 class="masthead-title" id="sheet-title">Shoot Day</h2>
+                <dl class="masthead-meta">
+                  <div class="meta-item">
+                    <dt>Date</dt>
+                    <dd id="sheet-date">Date TBD</dd>
+                  </div>
+                  <div class="meta-item">
+                    <dt>Location</dt>
+                    <dd id="sheet-location">Location TBD</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="general-call-box">
+                <span class="general-call-label">GENERAL CALL</span>
+                <strong class="general-call-time" id="sheet-general-call">TBD</strong>
+              </div>
+            </header>
+
+            <div class="sheet-filter-bar no-print" role="tablist" aria-label="Call sheet sections">
+              <button type="button" class="filter-pill is-active" data-filter="timeline" role="tab" aria-selected="true">
+                Timeline
+              </button>
+              <button type="button" class="filter-pill" data-filter="scenes" role="tab" aria-selected="false">
+                Scenes
+              </button>
+              <button type="button" class="filter-pill" data-filter="cast" role="tab" aria-selected="false">
+                Cast
+              </button>
+            </div>
+
+            <div id="sheet-body" class="sheet-body"></div>
+
+            <footer class="sheet-footer">
+              <span id="sheet-summary-counts">0 scenes · 0 cast</span>
+              <span>Times listed in chronological order</span>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "tiny-call-sheet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A tiny, zero-dependency, no-sign-in call sheet web app for film shoots.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
